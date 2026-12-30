@@ -1,8 +1,0 @@
-This repository contains original Lean 4 code by Magicalliuning (Apache-2.0) together with:
-
-1. Verbatim target statement from `google-deepmind/formal-conjectures`
-   (`FormalConjectures/Mathoverflow/503219.lean`), Apache-2.0.
-2. Verbatim upstream statement signature `FourExponentialsStatement` matching
-   `OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture` in `openai/math`
-   commit `0a7d702ba75db81ba09de7600adeefcd637588c1` (independently verified at
-   https://math.mit.edu/~drew/schanuel/).

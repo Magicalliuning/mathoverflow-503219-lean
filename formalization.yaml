@@ -1,30 +1,87 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it) (Mathoverflow 503219) via Four Exponentials"
+  name: "Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it) (MathOverflow 503219) via Four Exponentials"
   description: >-
-    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) proof reducing
-    Mathoverflow503219.mathoverflow_503219 from google-deepmind/formal-conjectures
-    verbatim to OpenAI's MIT-verified Four Exponentials Conjecture
-    (openai/math@0a7d702b, OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 proof reducing Mathoverflow503219.mathoverflow_503219 from google-deepmind/formal-conjectures verbatim to OpenAI's MIT-verified Four Exponentials Conjecture taken as an explicit Prop hypothesis.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11J81"
     - "30B50"
+
 sources:
-  - title: "Mathoverflow 503219: Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it)"
-    identifier: "https://mathoverflow.net/questions/503219"
-    relationship: formalizes
+  - title: "MathOverflow 503219: Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it)"
+    authors:
+      - "MathOverflow contributors"
+    id: "https://mathoverflow.net/questions/503219"
+    type: "web discussion"
+    relationship: "formalizes"
+    note: "Formalizes nonvanishing for all real t conditionally on FourExponentialsStatement."
+
 related_formalizations:
-  - name: "openai/math (FourExponentials)"
-    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean"
-    relationship: builds-on
+  - id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean"
+    relationship: "builds-on"
+    note: "FourExponentialsStatement is verbatim OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/13090"
+    relationship: "adapts"
+    note: "Formal Conjectures PR #13090 targeting FormalConjectures/Mathoverflow/503219.lean."
+
+status:
+  scope: >-
+    Proves 2^(-1-it) + 3^(-1-it) + 5^(-1-it) ≠ 0 for all t : ℝ conditionally on F382.Upstream.FourExponentialsStatement with zero sorry and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "F382.Mathoverflow503219.mathoverflow_503219_of_four_exponentials"
+      file: "F382/Mathoverflow503219.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Takes FourExponentialsStatement as an explicit Prop hypothesis rather than re-proving the four exponentials theorem.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "F382.Mathoverflow503219"
+  statements:
+    - source: "MathOverflow 503219 / formal-conjectures 503219.lean"
+      lean: "F382.Mathoverflow503219.mathoverflow_503219_of_four_exponentials"
+      module: "Challenge"
+      status: "proved"
+      note: "Matches Mathoverflow503219.mathoverflow_503219 under explicit FourExponentialsStatement."
+
+acknowledgements: >-
+  Built on Mathlib4; upstream FourExponentialsStatement aligned with openai/math.
