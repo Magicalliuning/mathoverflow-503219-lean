@@ -1,0 +1,19 @@
+name = "mathoverflow-503219-lean"
+version = "0.1.0"
+defaultTargets = ["F382", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "F382"
+roots = ["F382.UpstreamExp", "F382.Mathoverflow503219"]
+
+[[lean_lib]]
+name = "Audit"

@@ -1,0 +1,30 @@
+version: 1
+project:
+  name: "Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it) (Mathoverflow 503219) via Four Exponentials"
+  description: >-
+    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) proof reducing
+    Mathoverflow503219.mathoverflow_503219 from google-deepmind/formal-conjectures
+    verbatim to OpenAI's MIT-verified Four Exponentials Conjecture
+    (openai/math@0a7d702b, OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture).
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11J81"
+    - "30B50"
+sources:
+  - title: "Mathoverflow 503219: Nonvanishing of 2^(-1-it) + 3^(-1-it) + 5^(-1-it)"
+    identifier: "https://mathoverflow.net/questions/503219"
+    relationship: formalizes
+related_formalizations:
+  - name: "openai/math (FourExponentials)"
+    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean"
+    relationship: builds-on
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."

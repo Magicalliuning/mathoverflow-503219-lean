@@ -1,0 +1,13 @@
+{
+  "name": "mathoverflow-503219-lean",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "target_module": "Audit",
+  "declarations": [
+    "Audit.mathoverflow_503219"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
